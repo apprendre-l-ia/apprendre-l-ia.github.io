@@ -70,8 +70,16 @@ details ul{margin:10px 0 0 20px}details li{margin:5px 0}
 .etats button[aria-pressed="true"]{border-color:var(--encre);background:var(--encre);color:var(--creme)}
 .ligne-s textarea{grid-column:1/-1;font:inherit;font-size:15px;border:1px solid var(--ligne);border-radius:10px;padding:10px;background:#fff;min-height:60px;resize:vertical}
 .minutes{font-size:14px;color:var(--brun)}.minutes input{width:70px;font:inherit;padding:4px 8px;border:1px solid var(--ligne);border-radius:8px}
+#preparer{margin-top:56px;background:var(--encre);color:var(--creme);border-radius:22px;padding:34px}
+#preparer h2{color:var(--creme)}#preparer .intro{color:#E9DCCB}
+.etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.etapes li{counter-increment:e;background:rgba(255,251,245,.07);border:1px solid rgba(255,251,245,.15);border-radius:14px;padding:18px}
+.etapes li:before{content:counter(e);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--miel);color:var(--encre);font-weight:700;margin-bottom:10px}
+.etapes a{color:var(--miel)}
+#preparer pre{white-space:pre-wrap;font:inherit;font-size:15px;background:rgba(255,251,245,.07);border-radius:12px;padding:16px;margin:12px 0;color:#E9DCCB;max-height:180px;overflow:auto}
+.ok{margin-left:10px;font-weight:700;color:var(--miel)}
 footer{border-top:1px solid var(--ligne);padding:26px 0;color:var(--brun);font-size:14px;text-align:center}
-@media(max-width:760px){.hero,.cles{grid-template-columns:1fr}.note{transform:none}.ligne-s{grid-template-columns:1fr}}
+@media(max-width:760px){.etapes,.hero,.cles{grid-template-columns:1fr}.note{transform:none}.ligne-s{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -90,7 +98,7 @@ footer{border-top:1px solid var(--ligne);padding:26px 0;color:var(--brun);font-s
   <div>
    <h1>J'apprends l'IA <em>en partant de zéro</em>. Viens apprendre avec moi.</h1>
    <p>Je n'y connaissais rien. Séance après séance, j'apprends à me servir de Claude pour créer, publier et automatiser. Ici, tu peux refaire exactement les mêmes séances, gratuitement, et suivre ta propre progression.</p>
-   <div class="actions"><button class="btn" data-go="parcours">Voir le parcours</button><button class="btn sec" data-go="suivi">Commencer mon suivi</button></div>
+   <div class="actions"><button class="btn" data-go="parcours">Voir le parcours</button><button class="btn sec" data-go="preparer">Préparer mon Claude</button></div>
   </div>
   <div class="note">
    <h3>Ce qu'il te faut</h3>
@@ -102,11 +110,23 @@ footer{border-top:1px solid var(--ligne);padding:26px 0;color:var(--brun);font-s
   <div class="cle"><b>Tu fais, Claude t'accompagne</b>Tu apprends à décrire ce que tu veux. Claude s'occupe de la technique.</div>
   <div class="cle"><b>100 % gratuit</b>Aucun outil payant en plus de Claude.</div>
  </div>
+ <div id="preparer">
+  <h2>Préparer mon Claude</h2>
+  <p class="intro">En 3 étapes, ton Claude se comportera comme le mien : français simple, une action à la fois, retours honnêtes et une fiche récap à la fin de chaque séance. Ça prend 2 minutes, une seule fois.</p>
+  <ol class="etapes">
+   <li><b>Crée un projet.</b> Sur <a href="https://claude.ai/projects" target="_blank" rel="noopener">claude.ai</a>, va dans « Projets », puis « Nouveau projet ». Appelle-le « Apprendre l'IA ».</li>
+   <li><b>Copie mes règles</b> avec le bouton ci-dessous, puis colle-les dans les « Instructions » de ton projet.</li>
+   <li><b>Lance chaque séance dans ce projet :</b> dans « Le parcours », clique sur « Copier la consigne », puis colle-la dans une nouvelle discussion du projet.</li>
+  </ol>
+  <pre id="txt-regles"></pre>
+  <button class="btn" id="copier-regles">Copier mes règles</button><span class="ok" id="ok-regles" aria-live="polite"></span>
+  <p class="petit" style="color:#E9DCCB;margin-top:14px">Pas de projets dans ta version de Claude ? Pas grave : le bouton « Lancer la séance » glisse déjà ces règles dans chaque consigne.</p>
+ </div>
 </section>
 
 <section role="tabpanel" id="parcours" aria-labelledby="t-parcours" hidden>
  <h2>Le parcours</h2>
- <p class="intro">Clique sur « Lancer la séance » : Claude s'ouvre avec la consigne déjà écrite. Tu n'as plus qu'à l'envoyer. De nouvelles séances arrivent au fur et à mesure que j'avance.</p>
+ <p class="intro">Clique sur « Lancer la séance » : Claude s'ouvre avec la consigne déjà écrite. Tu n'as plus qu'à l'envoyer. Tu as préparé ton Claude ? Utilise plutôt « Copier la consigne » et colle-la dans ton projet. De nouvelles séances arrivent au fur et à mesure que j'avance.</p>
  <div class="chemin" id="chemin"></div>
 </section>
 
@@ -128,6 +148,7 @@ footer{border-top:1px solid var(--ligne);padding:26px 0;color:var(--brun);font-s
 
 <script>
 const REGLES = "Je débute en IA. Parle-moi en français simple, sans jargon (explique chaque mot technique). Donne-moi une seule action à la fois. Pour les exercices, donne-moi juste la consigne, sans modèle à remplir. Utilise uniquement des solutions gratuites. Fais-moi un retour honnête, même si ce n'est pas bien. Termine chaque étape par « Ce que tu as appris ».";
+const INSTRUCTIONS = REGLES+"\n\nJe suis le parcours « Pas à pas avec l'IA » en 4 séances : 1) bien parler à Claude, 2) mon premier artefact, 3) GitHub et ma page web, 4) automatiser et tester une idée de business. Une séance = une discussion. À la fin de chaque séance, fais-moi une fiche récap (les points clés à retenir et ce que j'ai appris) et garde l'essentiel en mémoire pour la séance suivante.";
 const S = [
  {n:1,titre:"Bien parler à Claude",but:"Comprendre les projets, les fils de discussion, la mémoire et les règles.",dispo:true,
   sujet:"Séance 1 : apprendre à bien parler à Claude. Explique-moi ce qu'est un projet, un fil de discussion, la mémoire et les instructions de projet. Puis fais-moi écrire mes propres règles de projet, et apprends-moi les 4 ingrédients d'une bonne demande (but, contexte, résultat attendu, contraintes).",
@@ -148,15 +169,20 @@ document.getElementById("chemin").innerHTML = S.map(s=>`
   <span class="tag">${s.dispo?"Disponible":"Bientôt"}</span>
   <h3>${esc(s.titre)}</h3><p class="but">${esc(s.but)}</p>
   ${s.dispo?`<details><summary>Ce qu'on retient</summary><ul>${s.retenir.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></details>
-  <div class="actions"><a class="btn" href="${lien(s)}" target="_blank" rel="noopener">Lancer la séance</a><span class="petit">S'ouvre dans Claude, consigne prête à envoyer</span></div>`
+  <div class="actions"><a class="btn" href="${lien(s)}" target="_blank" rel="noopener">Lancer la séance</a><button class="btn sec" data-copie="${s.n}">Copier la consigne</button><span class="ok" aria-live="polite"></span></div>`
   :`<p class="petit">Cette séance arrive dès que je l'aurai faite moi-même.</p>`}
  </div></article>`).join("");
 
+// Copier
+async function copier(txt,el){try{await navigator.clipboard.writeText(txt)}catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}el.textContent="Copié !";setTimeout(()=>el.textContent="",2500)}
+document.getElementById("txt-regles").textContent=INSTRUCTIONS;
+document.getElementById("copier-regles").onclick=()=>copier(INSTRUCTIONS,document.getElementById("ok-regles"));
+document.getElementById("chemin").addEventListener("click",e=>{const b=e.target.closest("[data-copie]");if(!b)return;const s=S.find(x=>x.n==b.dataset.copie);copier(s.sujet,b.nextElementSibling)});
 // Onglets
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function aller(id){tabs.forEach(t=>{const on=t.getAttribute("aria-controls")===id;t.setAttribute("aria-selected",on);document.getElementById(t.getAttribute("aria-controls")).hidden=!on});history.replaceState(null,"","#"+id);window.scrollTo(0,0)}
 tabs.forEach(t=>t.onclick=()=>aller(t.getAttribute("aria-controls")));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();aller(b.dataset.go)});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();if(b.dataset.go==="preparer"){aller("accueil");document.getElementById("preparer").scrollIntoView({behavior:"smooth"})}else aller(b.dataset.go)});
 if(["parcours","suivi"].includes(location.hash.slice(1)))aller(location.hash.slice(1));
 
 // Suivi personnalisé (enregistré dans le navigateur)
