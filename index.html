@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apprendre l'IA avec Claude, pas à pas</title>
+<meta name="description" content="Le parcours d'une débutante qui apprend l'IA avec Claude. Refais les mêmes séances et suis ta progression.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sable:#F7F0E6;--creme:#FFFBF5;--encre:#2B2118;--brun:#6B4F3A;--terre:#C8553D;--terre-f:#A8432F;--sauge:#7E8F5A;--miel:#E3A64A;--ligne:#E6D9C7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sable);color:var(--encre);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+a{color:var(--terre-f)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{background:var(--creme);border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;max-width:980px;margin:0 auto;flex-wrap:wrap}
+.logo{font-family:"Fraunces",serif;font-weight:700;font-size:20px;color:var(--encre);text-decoration:none}
+.logo span{color:var(--terre)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:inherit;font-size:15px;font-weight:500;border:0;background:none;color:var(--brun);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--encre);color:var(--creme)}
+nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--miel);outline-offset:2px}
+section[role=tabpanel]{padding:48px 0 70px}
+section[hidden]{display:none}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero h1 em{font-style:normal;color:var(--terre)}
+.hero p{margin:18px 0 26px;color:var(--brun);font-size:19px}
+.btn{display:inline-block;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;padding:13px 22px;border-radius:12px;background:var(--terre);color:#fff}
+.btn:hover{background:var(--terre-f)}
+.btn.sec{background:transparent;color:var(--encre);border:2px solid var(--encre)}
+.btn.sec:hover{background:var(--encre);color:var(--creme)}
+.note{background:var(--creme);border:1px solid var(--ligne);border-radius:18px;padding:26px;transform:rotate(1.2deg);box-shadow:6px 6px 0 var(--miel)}
+.note h3{font-size:20px;margin-bottom:10px}
+.note li{margin:6px 0 6px 18px}
+.cles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.cle{background:var(--creme);border-radius:16px;padding:22px;border-top:5px solid var(--sauge)}
+.cle:nth-child(2){border-color:var(--terre)}.cle:nth-child(3){border-color:var(--miel)}
+.cle b{display:block;font-family:"Fraunces",serif;font-size:19px;margin-bottom:6px}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+.intro{color:var(--brun);max-width:680px;margin-bottom:34px}
+.chemin{position:relative;display:grid;gap:22px}
+.chemin:before{content:"";position:absolute;left:27px;top:10px;bottom:10px;width:3px;background:repeating-linear-gradient(var(--ligne) 0 8px,transparent 8px 14px)}
+.sea{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;font-size:22px;background:var(--creme);border:3px solid var(--terre);color:var(--terre);z-index:1}
+.sea.bientot .num{border-color:var(--ligne);color:var(--brun)}
+.carte{background:var(--creme);border:1px solid var(--ligne);border-radius:18px;padding:22px 24px}
+.carte h3{font-size:23px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EDF0E3;color:#4F5D33;margin-bottom:8px}
+.bientot .tag{background:#F3E6D3;color:var(--brun)}
+.carte p.but{color:var(--brun);margin:4px 0 14px}
+details{margin:10px 0 16px}
+summary{cursor:pointer;font-weight:700;color:var(--terre-f)}
+details ul{margin:10px 0 0 20px}details li{margin:5px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.petit{font-size:14px;color:var(--brun)}
+.suivi-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.prenom input{font:inherit;padding:10px 14px;border:2px solid var(--ligne);border-radius:10px;background:var(--creme);width:220px}
+.jauge{background:var(--creme);border-radius:18px;padding:22px;border:1px solid var(--ligne);margin-bottom:22px}
+.rail{height:14px;background:var(--ligne);border-radius:99px;overflow:hidden;margin:10px 0}
+.rail i{display:block;height:100%;background:linear-gradient(90deg,var(--sauge),var(--miel));border-radius:99px;transition:width .6s}
+.chiffres{display:flex;gap:30px;flex-wrap:wrap}
+.chiffres b{font-family:"Fraunces",serif;font-size:28px;display:block}
+.ligne-s{background:var(--creme);border:1px solid var(--ligne);border-radius:16px;padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.ligne-s h3{font-size:19px}
+.etats{display:flex;gap:6px;flex-wrap:wrap}
+.etats button{font:inherit;font-size:14px;border:2px solid var(--ligne);background:none;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--brun)}
+.etats button[aria-pressed="true"]{border-color:var(--encre);background:var(--encre);color:var(--creme)}
+.ligne-s textarea{grid-column:1/-1;font:inherit;font-size:15px;border:1px solid var(--ligne);border-radius:10px;padding:10px;background:#fff;min-height:60px;resize:vertical}
+.minutes{font-size:14px;color:var(--brun)}.minutes input{width:70px;font:inherit;padding:4px 8px;border:1px solid var(--ligne);border-radius:8px}
+footer{border-top:1px solid var(--ligne);padding:26px 0;color:var(--brun);font-size:14px;text-align:center}
+@media(max-width:760px){.hero,.cles{grid-template-columns:1fr}.note{transform:none}.ligne-s{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <a class="logo" href="#" data-go="accueil">Pas à pas <span>avec l'IA</span></a>
+ <nav role="tablist" aria-label="Menu">
+  <button role="tab" id="t-accueil" aria-controls="accueil" aria-selected="true">Accueil</button>
+  <button role="tab" id="t-parcours" aria-controls="parcours" aria-selected="false">Le parcours</button>
+  <button role="tab" id="t-suivi" aria-controls="suivi" aria-selected="false">Mon suivi personnalisé</button>
+ </nav>
+</div></header>
+
+<main class="wrap">
+<section role="tabpanel" id="accueil" aria-labelledby="t-accueil">
+ <div class="hero">
+  <div>
+   <h1>J'apprends l'IA <em>en partant de zéro</em>. Viens apprendre avec moi.</h1>
+   <p>Je n'y connaissais rien. Séance après séance, j'apprends à me servir de Claude pour créer, publier et automatiser. Ici, tu peux refaire exactement les mêmes séances, gratuitement, et suivre ta propre progression.</p>
+   <div class="actions"><button class="btn" data-go="parcours">Voir le parcours</button><button class="btn sec" data-go="suivi">Commencer mon suivi</button></div>
+  </div>
+  <div class="note">
+   <h3>Ce qu'il te faut</h3>
+   <ul><li>Un compte Claude (la version gratuite suffit pour commencer)</li><li>Un peu de curiosité</li><li>Une heure par séance environ</li></ul>
+  </div>
+ </div>
+ <div class="cles">
+  <div class="cle"><b>Une chose à la fois</b>Chaque séance avance par petites étapes, une seule action à la fois.</div>
+  <div class="cle"><b>Tu fais, Claude t'accompagne</b>Tu apprends à décrire ce que tu veux. Claude s'occupe de la technique.</div>
+  <div class="cle"><b>100 % gratuit</b>Aucun outil payant en plus de Claude.</div>
+ </div>
+</section>
+
+<section role="tabpanel" id="parcours" aria-labelledby="t-parcours" hidden>
+ <h2>Le parcours</h2>
+ <p class="intro">Clique sur « Lancer la séance » : Claude s'ouvre avec la consigne déjà écrite. Tu n'as plus qu'à l'envoyer. De nouvelles séances arrivent au fur et à mesure que j'avance.</p>
+ <div class="chemin" id="chemin"></div>
+</section>
+
+<section role="tabpanel" id="suivi" aria-labelledby="t-suivi" hidden>
+ <div class="suivi-top">
+  <div><h2 id="titre-suivi">Mon suivi personnalisé</h2><p class="intro" style="margin:0">Ta progression est enregistrée sur cet appareil uniquement. Personne d'autre ne la voit.</p></div>
+  <label class="prenom">Ton prénom (facultatif)<br><input id="prenom" autocomplete="given-name" placeholder="ex. Sam"></label>
+ </div>
+ <div class="jauge">
+  <b>Ta progression</b>
+  <div class="rail"><i id="fill" style="width:0"></i></div>
+  <div class="chiffres"><div><b id="c-fini">0</b>séances terminées</div><div><b id="c-temps">0 min</b>temps passé</div><div><b id="c-moy">–</b>en moyenne par séance</div></div>
+ </div>
+ <div id="lignes"></div>
+ <button class="btn sec" id="raz" style="margin-top:10px">Tout remettre à zéro</button>
+</section>
+</main>
+<footer>Un parcours créé pas à pas avec Claude · Publié gratuitement avec GitHub Pages</footer>
+
+<script>
+const REGLES = "Je suis débutante en IA. Parle-moi en français simple, sans jargon (explique chaque mot technique). Donne-moi une seule action à la fois. Pour les exercices, donne-moi juste la consigne, sans modèle à remplir. Utilise uniquement des solutions gratuites. Fais-moi un retour honnête, même si ce n'est pas bien. Termine chaque étape par « Ce que tu as appris ».";
+const S = [
+ {n:1,titre:"Bien parler à Claude",but:"Comprendre les projets, les fils de discussion, la mémoire et les règles.",dispo:true,
+  sujet:"Séance 1 : apprendre à bien parler à Claude. Explique-moi ce qu'est un projet, un fil de discussion, la mémoire et les instructions de projet. Puis fais-moi écrire mes propres règles de projet, et apprends-moi les 4 ingrédients d'une bonne demande (but, contexte, résultat attendu, contraintes).",
+  retenir:["Un sujet = un fil de discussion.","Une bonne demande a 4 ingrédients : le but, le contexte, le résultat attendu et les contraintes.","Tes règles de projet évitent de répéter tes préférences à chaque fois.","Un connecteur est un pont entre Claude et une autre appli (Gmail, Drive…). Tu choisis ce qu'il ouvre."]},
+ {n:2,titre:"Ton premier artefact",but:"Créer ta propre petite appli juste en la décrivant, la modifier, la partager.",dispo:true,
+  sujet:"Séance 2 : créer mon premier artefact. Guide-moi pour décrire une petite appli utile à ma vie (par exemple une liste de courses), puis pour la modifier phrase par phrase, revenir en arrière et la partager.",
+  retenir:["Un artefact est une page vivante avec son propre lien.","Le contexte change tout : plus tu décris ta situation, plus le résultat colle.","Une demande = un changement.","« Remets comme avant » annule une modification."]},
+ {n:3,titre:"GitHub et ta page web",but:"Comprendre GitHub et publier gratuitement ta propre page sur internet.",dispo:true,
+  sujet:"Séance 3 : GitHub et ma page web. Explique-moi GitHub simplement, aide-moi à créer un dépôt public, puis à décrire et publier gratuitement ma propre page web avec GitHub Pages.",
+  retenir:["GitHub range tes fichiers dans des « dépôts » (des boîtes).","GitHub Pages met un dépôt en ligne gratuitement.","Pour un site gratuit, le dépôt doit être public : jamais d'infos privées dedans.","Panne d'idée ? Demande 3 idées à Claude, puis choisis."]},
+ {n:4,titre:"Automatiser et tester une idée de business",but:"Faire travailler Gmail et Sheets tout seuls, puis tester une idée.",dispo:false}
+];
+const lien = s => "https://claude.ai/new?q="+encodeURIComponent(REGLES+"\n\n"+s.sujet);
+const esc = t => String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("chemin").innerHTML = S.map(s=>`
+ <article class="sea ${s.dispo?"":"bientot"}"><div class="num">${s.n}</div><div class="carte">
+  <span class="tag">${s.dispo?"Disponible":"Bientôt"}</span>
+  <h3>${esc(s.titre)}</h3><p class="but">${esc(s.but)}</p>
+  ${s.dispo?`<details><summary>Ce qu'on retient</summary><ul>${s.retenir.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></details>
+  <div class="actions"><a class="btn" href="${lien(s)}" target="_blank" rel="noopener">Lancer la séance</a><span class="petit">S'ouvre dans Claude, consigne prête à envoyer</span></div>`
+  :`<p class="petit">Cette séance arrive dès que je l'aurai faite moi-même.</p>`}
+ </div></article>`).join("");
+
+// Onglets
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function aller(id){tabs.forEach(t=>{const on=t.getAttribute("aria-controls")===id;t.setAttribute("aria-selected",on);document.getElementById(t.getAttribute("aria-controls")).hidden=!on});history.replaceState(null,"","#"+id);window.scrollTo(0,0)}
+tabs.forEach(t=>t.onclick=()=>aller(t.getAttribute("aria-controls")));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();aller(b.dataset.go)});
+if(["parcours","suivi"].includes(location.hash.slice(1)))aller(location.hash.slice(1));
+
+// Suivi personnalisé (enregistré dans le navigateur)
+const CLE="pas-a-pas-ia-suivi";
+let D=JSON.parse(localStorage.getItem(CLE)||"{}");D.s=D.s||{};
+const save=()=>{localStorage.setItem(CLE,JSON.stringify(D));maj()};
+const ETATS=[["afaire","À faire"],["encours","En cours"],["fini","Terminée"]];
+const pr=document.getElementById("prenom");pr.value=D.prenom||"";
+pr.oninput=()=>{D.prenom=pr.value.trim();save()};
+function lignes(){document.getElementById("lignes").innerHTML=S.filter(s=>s.dispo).map(s=>{const d=D.s[s.n]||{};const e=d.etat||"afaire";return `
+ <div class="ligne-s" data-n="${s.n}"><div><h3>Séance ${s.n} · ${esc(s.titre)}</h3>
+  <label class="minutes">Temps passé : <input type="number" min="0" step="5" value="${d.min||""}" data-k="min"> min</label></div>
+  <div class="etats" role="group" aria-label="État de la séance ${s.n}">${ETATS.map(([k,l])=>`<button aria-pressed="${e===k}" data-e="${k}">${l}</button>`).join("")}</div>
+  <textarea data-k="notes" placeholder="Ce que j'ai appris, mes questions…">${esc(d.notes||"")}</textarea></div>`}).join("");}
+document.getElementById("lignes").addEventListener("click",ev=>{const b=ev.target.closest("[data-e]");if(!b)return;const n=b.closest(".ligne-s").dataset.n;D.s[n]={...D.s[n],etat:b.dataset.e};save();lignes()});
+document.getElementById("lignes").addEventListener("input",ev=>{const k=ev.target.dataset.k;if(!k)return;const n=ev.target.closest(".ligne-s").dataset.n;D.s[n]={...D.s[n],[k]:k==="min"?Number(ev.target.value)||0:ev.target.value};save()});
+document.getElementById("raz").onclick=()=>{if(confirm("Effacer toute ta progression sur cet appareil ?")){D={s:{}};pr.value="";save();lignes()}};
+const hm=m=>m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0");
+function maj(){const dispo=S.filter(s=>s.dispo);const fin=dispo.filter(s=>(D.s[s.n]||{}).etat==="fini");const tot=dispo.reduce((a,s)=>a+((D.s[s.n]||{}).min||0),0);
+ const tf=fin.reduce((a,s)=>a+((D.s[s.n]||{}).min||0),0);
+ document.getElementById("fill").style.width=(fin.length/S.length*100)+"%";
+ document.getElementById("c-fini").textContent=fin.length+" / "+S.length;
+ document.getElementById("c-temps").textContent=hm(tot);
+ document.getElementById("c-moy").textContent=fin.length&&tf?hm(Math.round(tf/fin.length)):"–";
+ document.getElementById("titre-suivi").textContent=D.prenom?"Le suivi de "+D.prenom:"Mon suivi personnalisé";}
+lignes();maj();
+</script>
+</body>
+</html>
